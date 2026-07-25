@@ -1,0 +1,38 @@
+<header class="page-head">
+  <span class="eyebrow">{{ editId ? 'Update' : 'New' }} record</span>
+  <h1>{{ editId ? 'Edit' : 'Add' }} expense</h1>
+</header>
+
+<form class="form-card glass" [formGroup]="expenseForm" (ngSubmit)="onSubmit()">
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" formControlName="title" type="text" placeholder="e.g. Groceries" />
+    <span class="error-text" *ngIf="expenseForm.get('title')?.touched && expenseForm.get('title')?.invalid">
+      Title is required (min 2 characters)
+    </span>
+  </div>
+
+  <div class="field">
+    <label for="amount">Amount</label>
+    <input id="amount" formControlName="amount" type="number" placeholder="0" />
+    <span class="error-text" *ngIf="expenseForm.get('amount')?.touched && expenseForm.get('amount')?.invalid">
+      Enter a valid amount
+    </span>
+  </div>
+
+  <div class="field">
+    <label for="category">Category</label>
+    <select id="category" formControlName="category">
+      <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="date">Date</label>
+    <input id="date" formControlName="date" type="date" />
+  </div>
+
+  <button type="submit" class="btn btn-primary submit-btn" [disabled]="expenseForm.invalid">
+    {{ editId ? 'Update' : 'Add' }} expense
+  </button>
+</form>

@@ -1,0 +1,29 @@
+<header class="page-head">
+  <div>
+    <span class="eyebrow">All records</span>
+    <h1>Expenses</h1>
+  </div>
+  <a routerLink="/expenses/add" class="btn btn-primary">+ Add expense</a>
+</header>
+
+<div class="filter-row">
+  <button
+    *ngFor="let cat of categories"
+    class="chip"
+    [class.chip-active]="selectedCategory === cat"
+    (click)="selectedCategory = cat">
+    {{ cat }}
+  </button>
+</div>
+
+<div class="empty glass" *ngIf="expenseService.expenses().length === 0">
+  No expenses yet — add your first one to get started.
+</div>
+
+<div class="list">
+  <app-expense-item
+    *ngFor="let expense of expenseService.expenses() | categoryFilter: selectedCategory"
+    [expense]="expense"
+    (deleteExpense)="onDelete($event)">
+  </app-expense-item>
+</div>

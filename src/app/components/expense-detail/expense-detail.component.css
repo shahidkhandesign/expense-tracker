@@ -1,0 +1,48 @@
+.page-head { margin-bottom: var(--sp-6); }
+
+.eyebrow {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: var(--sp-1);
+}
+
+.detail-card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: var(--sp-8);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.row:last-child { border-bottom: none; }
+
+.row-label { font-size: var(--fs-sm); color: var(--text-muted); font-weight: 600; }
+.row-value { font-size: var(--fs-base); font-weight: 600; }
+.amount { font-size: var(--fs-lg); color: var(--accent); }
+
+.actions {
+  max-width: 420px;
+  margin: var(--sp-6) auto 0;
+  display: flex;
+  gap: var(--sp-3);
+}
+
+.actions .btn { flex: 1; }
+
+.empty {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: var(--sp-8);
+  text-align: center;
+  color: var(--text-muted);
+}
