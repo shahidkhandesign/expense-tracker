@@ -1,0 +1,52 @@
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-4) var(--sp-5);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.expense-item:hover {
+  transform: translateY(-2px);
+}
+
+.info h4 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-base);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.date { font-size: var(--fs-xs); color: var(--text-muted); }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.amount { font-weight: 700; font-size: var(--fs-base); }
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  transition: background 0.15s ease;
+}
+
+.icon-btn:hover { background: var(--accent); color: var(--accent-text); }
+
+.icon-btn-danger:hover { background: #dc3545; color: white; }
