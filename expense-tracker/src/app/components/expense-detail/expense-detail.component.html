@@ -1,0 +1,31 @@
+<div *ngIf="expense; else notFound">
+  <header class="page-head">
+    <span class="eyebrow">Record detail</span>
+    <h1>{{ expense.title }}</h1>
+  </header>
+
+  <div class="detail-card glass">
+    <div class="row">
+      <span class="row-label">Amount</span>
+      <span class="row-value amount">₹{{ expense.amount }}</span>
+    </div>
+    <div class="row">
+      <span class="row-label">Category</span>
+      <span class="badge" [ngClass]="'badge-' + expense.category.toLowerCase()">{{ expense.category }}</span>
+    </div>
+    <div class="row">
+      <span class="row-label">Date</span>
+      <span class="row-value">{{ expense.date }}</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a [routerLink]="['/expenses/edit', expense.id]" class="btn btn-ghost">Edit</a>
+    <button (click)="onDelete()" class="btn btn-danger">Delete</button>
+    <a routerLink="/expenses" class="btn btn-ghost">Back</a>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="empty glass">Expense not found.</div>
+</ng-template>

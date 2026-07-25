@@ -1,0 +1,27 @@
+<header class="page-head">
+  <span class="eyebrow">Overview</span>
+  <h1>Dashboard</h1>
+</header>
+
+<section class="total-card glass">
+  <span class="total-label">Total spent</span>
+  <h1 class="total-value">₹{{ expenseService.getTotal() }}</h1>
+</section>
+
+<section class="breakdown">
+  <h3>By category</h3>
+
+  <div class="empty glass" *ngIf="categoryTotals.length === 0">
+    Nothing tracked yet — add your first expense.
+  </div>
+
+  <div class="bar-row" *ngFor="let c of categoryTotals">
+    <span class="bar-label">{{ c.category }}</span>
+    <div class="bar-track">
+      <div class="bar-fill" [style.width]="barWidth(c.total)"></div>
+    </div>
+    <span class="bar-value">₹{{ c.total }}</span>
+  </div>
+</section>
+
+<a routerLink="/expenses" class="btn btn-ghost view-all">View all expenses →</a>

@@ -1,0 +1,19 @@
+<nav class="navbar glass">
+  <a routerLink="/" class="brand">
+    <span class="brand-dot"></span>
+    Expense Tracker
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a>
+    <a routerLink="/expenses" routerLinkActive="active">Expenses</a>
+    <a routerLink="/expenses/add" class="btn btn-primary nav-cta">+ Add</a>
+    <button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="'Switch to ' + (theme === 'light' ? 'dark' : 'light') + ' theme'">
+      {{ theme === 'light' ? '🌙' : '☀️' }}
+    </button>
+  </div>
+</nav>
+
+<main class="page">
+  <router-outlet></router-outlet>
+</main>

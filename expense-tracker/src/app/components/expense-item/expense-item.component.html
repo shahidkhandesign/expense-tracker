@@ -1,0 +1,14 @@
+<div class="expense-item glass">
+  <div class="info">
+    <h4>{{ expense.title }}</h4>
+    <div class="meta">
+      <span class="badge" [ngClass]="categoryClass">{{ expense.category }}</span>
+      <span class="date">{{ expense.date }}</span>
+    </div>
+  </div>
+  <div class="actions">
+    <span class="amount">₹{{ expense.amount }}</span>
+    <a [routerLink]="['/expenses', expense.id]" class="icon-btn" aria-label="View">↗</a>
+    <button (click)="onDelete()" class="icon-btn icon-btn-danger" aria-label="Delete">✕</button>
+  </div>
+</div>
